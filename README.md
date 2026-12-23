@@ -89,6 +89,7 @@ ChatGPT answers with text. VAST AI does the same thing, but with 3 special power
 ---
 ### 4. HOW IT WORKS - ARCHITECTURE EXPLAINED LIKE YOU'RE 15
 #### THE JOURNEY OF ONE CHAT MESSAGE
+```text
 When you type "Teach me Docker" and press Send, this happens in 6 steps. 
 STEP 1: BROWSER (Your Phone/Laptop)
 You type "Teach me Docker" in the input box and press Send.
@@ -118,6 +119,7 @@ STEP 6: BACK TO BROWSER
 Flask returns JSON: { "reply": "## 🐳 Docker for DevOps...", "model": "VAST-Mentor-1.0" }
 JS in chat.js receives it, formats markdown, and shows it in the chat bubble with typing effect.
 You see the full lesson.
+```
 ---
 ### 5. PROJECT STRUCTURE - WHERE EVERY FILE LIVES AND WHY
 ```text

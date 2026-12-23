@@ -120,7 +120,7 @@ JS in chat.js receives it, formats markdown, and shows it in the chat bubble wit
 You see the full lesson.
 ---
 ### 5. PROJECT STRUCTURE - WHERE EVERY FILE LIVES AND WHY
-
+```text
 vast-ai/
 ├── app.py                  # Flask routes - The Roads. DO NOT put brain logic here.
 │                           # Handles: / (chat), /labs, /playground/<track>, /api/chat,
@@ -178,7 +178,6 @@ vast-ai/
     ├── whoami-appuser.png
     ├── dockerhub-repository.png
     └── docker-compose-ps.png
-
 
 **Why This Structure Is Professional**
 - *Separation of Concerns:* `app.py` = roads, `vast_brain.py` = brain, `templates/` = HTML, `static/` = CSS/JS. In real companies, one file doing everything is called "spaghetti code" and is rejected in code review.

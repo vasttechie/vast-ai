@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}VAST AI - DevOps Mentor{% endblock %}
+{% block content %}
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <a href="/" class="logo">VAST<span>AI</span> 🤖</a>
+      <button onclick="newChat()" class="new-chat-btn">+ New Chat</button>
+      <a href="/labs" class="labs-link">🧪 DevOps Labs Library →</a>
+    </div>
+    <div class="tracks-list">
+      <p class="sidebar-label">13 DEVOPS TRACKS - CLICK TO LEARN</p>
+      {% for key, t in tracks.items() %}
+      <button class="track-btn" onclick="askTrack('{{ t.title }}')">{{ t.emoji }} {{ t.title }}</button>
+      {% endfor %}
+    </div>
+    <div class="sidebar-bottom">
+      <p>Model: <b>{{ model }}</b></p>
+      <p>Port: 7500 | Docker: Non-Root | Health: ✅</p>
+      <p style="font-size:12px; color:#888;">Built by Abdulazeez Abdulwasiu Olawale<br>Flask + Docker + Gunicorn</p>
+    </div>
+  </aside>
+  <main class="chat-main">
+    <header class="chat-header">
+      <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+      <div><b>VAST AI</b> <span class="model-badge">{{ model }}</span> <span class="live">● LIVE</span> <span id="progressPill" class="model-badge" style="background:#fff7ed; border:1px solid #fed7aa; color:#9a3412; margin-left:6px;">📍 Start: Teach me Docker</span></div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button onclick="toggleDark()" style="background:#111; color:#fff; border:none; padding:8px 12px; border-radius:20px; cursor:pointer; font-size:13px;">🌙 Dark</button>
+        <a href="/labs" class="header-labs">Labs</a>
+      </div>
+    </header>
+    <div id="chatBox" class="chat-box">
+      <div id="resumeBanner" style="display:none; background:#eff6ff; border:1px solid #bfdbfe; padding:12px 14px; border-radius:12px; margin-bottom:12px;">
+        <b>👋 Welcome back!</b> <span id="resumeText"></span>
+        <button onclick="resumeLast()" style="background:#111; color:#fff; border:none; padding:8px 14px; border-radius:20px; cursor:pointer; font-weight:700; margin-left:8px;">▶ Resume →</button>
+        <span id="streakText" style="margin-left:10px; font-size:13px;"></span>
+      </div>
+      <div class="welcome">
+        <div class="welcome-icon">🤖</div>
+        <h1>What do you want to learn today?</h1>
+        <p>I am your Senior DevOps AI Mentor. I teach step-by-step like ChatGPT and Claude. I teach Step 1, you say Continue, I teach Step 2. I stay with you until you understand.</p>
+        <div class="suggestions">
+          <button onclick="quickAsk('Teach me Docker from scratch')">🐳 Teach me Docker</button>
+          <button onclick="quickAsk('Teach me Linux for DevOps')">🐧 Teach me Linux</button>
+          <button onclick="quickAsk('Teach me Kubernetes')">☸️ Teach me Kubernetes</button>
+          <button onclick="quickAsk('What is the DevOps roadmap to get a job?')">🗺️ Roadmap to Job</button>
+          <button onclick="quickAsk('Give me a lab for Git and GitHub')">🧪 Git Lab</button>
+          <button onclick="quickAsk('Teach me CI/CD Jenkins and GitHub Actions')">⚙️ CI/CD</button>
+        </div>
+        <p style="margin-top:14px; font-size:13px; color:#888;">💡 Tip: After every answer, click the suggestion chips below it: Continue, Go deeper, Example, Lab, Quiz.</p>
+      </div>
+      <div id="suggestionsArea"></div>
+    </div>
+    <div class="input-area">
+      <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center; max-width:900px; margin:0 auto 10px;">
+        <button type="button" onclick="quickAsk('Continue to next step')" style="background:#111; color:#fff; border:none; padding:8px 14px; border-radius:20px; cursor:pointer; font-size:13px; font-weight:700;">▶ Continue →</button>
+        <button type="button" onclick="quickAsk('Go deeper on this step')" style="background:#fff7ed; border:1px solid #fed7aa; color:#9a3412; padding:8px 14px; border-radius:20px; cursor:pointer; font-size:13px; font-weight:700;">🔍 Go Deeper</button>
+        <button type="button" onclick="quickAsk('Give me a real example')" style="background:#eff6ff; border:1px solid #bfdbfe; color:#1e40af; padding:8px 14px; border-radius:20px; cursor:pointer; font-size:13px; font-weight:700;">💡 Example</button>
+        <button type="button" onclick="quickAsk('Quiz me')" style="background:#f0fdf4; border:1px solid #bbf7d0; color:#166534; padding:8px 14px; border-radius:20px; cursor:pointer; font-size:13px; font-weight:700;">🧠 Quiz Me</button>
+        <button type="button" onclick="window.location.href='/labs'" style="background:#fdf2f8; border:1px solid #fbcfe8; color:#9d174d; padding:8px 14px; border-radius:20px; cursor:pointer; font-size:13px; font-weight:700;">🧪 Open Playground</button>
+      </div>
+      <form id="chatForm" onsubmit="sendMessage(event)">
+        <input id="chatInput" type="text" placeholder="Ask VAST AI anything... e.g. Teach me Docker, Continue, Go deeper, Quiz me" autocomplete="off" required>
+        <button type="submit">➤ Send</button>
+      </form>
+      <p class="disclaimer">VAST AI V1 is a continuous mentor. It remembers your topic + step. Say Continue to go to next step. Runs on Port 7500 via Docker.</p>
+    </div>
+  </main>
+</div>
+<script>
+function toggleDark(){ document.body.classList.toggle('dark'); localStorage.setItem('vast-dark', document.body.classList.contains('dark') ? '1':'0'); }
+if(localStorage.getItem('vast-dark')==='1') document.body.classList.add('dark');
+fetch('/api/progress').then(r=>r.json()).then(d=>{
+  const tracks = d.tracks || {};
+  let lastTrack = null, lastStep = 0;
+  for(const k in tracks){ if(tracks[k].step > lastStep){ lastStep = tracks[k].step; lastTrack = k; } }
+  if(lastTrack){
+    document.getElementById('resumeBanner').style.display='block';
+    document.getElementById('resumeText').textContent = 'You were on ' + lastTrack + ' Step ' + (lastStep+1) + '.';
+    document.getElementById('streakText').textContent = '🔥 Streak: ' + (d.streak||0) + ' days | Labs: ' + (d.total_labs||0);
+    window._lastTrack = lastTrack;
+  }
+}).catch(()=>{});
+function resumeLast(){ if(window._lastTrack) quickAsk('Teach me ' + window._lastTrack); }
+</script>
+{% endblock %}

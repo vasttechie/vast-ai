@@ -1,0 +1,13 @@
+__pycache__
+*.pyc
+.venv/
+.git/
+.gitignore
+.env
+screenshots/
+vast_logs/
+README.md
+Dockerfile
+.dockerignore
+docker-compose.yaml
+vastai_logs/

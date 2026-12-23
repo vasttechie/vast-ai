@@ -1,0 +1,34 @@
+services:
+  vast-ai:
+    build: .
+    image: vast-ai:1.0
+    container_name: vast-ai
+    ports:
+      - "7500:7500"   # HOST:CONTAINER - Your requirement
+    env_file:
+      - .env
+    environment:
+      - PORT=7500
+      - SECRET_KEY=${SECRET_KEY:-vast-ai-fallback-secret}
+      - FLASK_ENV=production
+      - MODEL_NAME=VAST-Mentor-1.0
+    volumes:
+      - ./vast_logs:/app/vastai_logs
+      - vast_ai_data:/app/data
+    networks:
+      - vast-ai-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:7500/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  vast_ai_data:
+    driver: local
+
+networks:
+  vast-ai-network:
+    driver: bridge

@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+vast_logs/
+*.log
+.DS_Store
+.vscode/
+.git/

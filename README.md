@@ -1,9 +1,10 @@
-# VAST AI 🤖 — ChatGPT-Style DevOps Mentor
+## VAST AI 🤖 — ChatGPT-Style DevOps Mentor
 > **Built by Abdulazeez Abdulwasiu Olawale | A DevOps Engineer in Training.** 
 > **VAST_AI is A ChatGPT / Claude-style AI chatbot that teaches DevOps prequisite using MASTER INSTRUCTIONS: ELI15, WATCH → DO → VERIFY, Step-by-Step.**
 > **It's 100% Responsive | Flask 3.0.3 + Gunicorn | Docker Non-Root User | Healthcheck | Port 7500 | GitHub + Docker Hub Ready**
 ---
-## 📖 TABLE OF CONTENTS
+### 📖 TABLE OF CONTENTS
+
 1. [What I Built](#1-what-i-built)
 2. [What Is Vast AI? - ELI15 Introduction](#2-what-is-vast-ai---eli15-introduction)
 3. [Features - What It Can Do](#3-features---what-it-can-do)
@@ -21,7 +22,7 @@
 15. [Environment Variables - .env Explained Word By Word](#15-environment-variables---env-explained-word-by-word) 
 16. [About Me](#16-about-me)
 ---
-## 1. WHAT I BUILT
+### 1. WHAT I BUILT
 
 I built VAST AI, a website that teaches DevOps the way a real mentor teaches.
 When you open it, you see a chat like ChatGPT. You can type "Teach me Docker" and it will teach you Docker step by step. You can type "Continue" and it will go to the next step. You can ask it to go deeper, give you an example, quiz you, or give you a lab to practice.
@@ -36,7 +37,6 @@ If I asked a normal chatbot "Teach me Docker", it would dump a very long answer 
 **3. I had no proof that I learned anything.**
 If I told someone "I learned Docker", I had nothing to show them. No progress, no lab, no certificate, nothing for my CV.
 I built VAST AI to fix all three.
-
 ---
 ## 2. WHAT IS VAST AI? - ELI15 INTRODUCTION
 ### IN ONE SENTNCE

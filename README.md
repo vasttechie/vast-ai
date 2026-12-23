@@ -22,6 +22,7 @@
 16. [About Me](#16-about-me)
 ---
 ## 1. WHAT I BUILT
+
 I built VAST AI, a website that teaches DevOps the way a real mentor teaches.
 When you open it, you see a chat like ChatGPT. You can type "Teach me Docker" and it will teach you Docker step by step. You can type "Continue" and it will go to the next step. You can ask it to go deeper, give you an example, quiz you, or give you a lab to practice.
 It also has a Labs page. Each lab has a Playground with a real terminal where you can type commands like `docker ps`, `pwd`, `ls -la`, and `cat .env.example` and see real answers. It remembers what you have learned, shows you your progress, and gives you a certificate when you finish a track.
@@ -35,6 +36,7 @@ If I asked a normal chatbot "Teach me Docker", it would dump a very long answer 
 **3. I had no proof that I learned anything.**
 If I told someone "I learned Docker", I had nothing to show them. No progress, no lab, no certificate, nothing for my CV.
 I built VAST AI to fix all three.
+
 ---
 ## 2. WHAT IS VAST AI? - ELI15 INTRODUCTION
 ### IN ONE SENTNCE

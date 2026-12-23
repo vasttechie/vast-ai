@@ -119,7 +119,7 @@ Flask returns JSON: { "reply": "## 🐳 Docker for DevOps...", "model": "VAST-Me
 JS in chat.js receives it, formats markdown, and shows it in the chat bubble with typing effect.
 You see the full lesson.
 ---
-### 5. PROJECT STRUCTURE - WHERE EVERY FILE LIVES AND WHY?
+### 5. PROJECT STRUCTURE - WHERE EVERY FILE LIVES AND WHY
 
 vast-ai/
 ├── app.py                  # Flask routes - The Roads. DO NOT put brain logic here.
@@ -178,6 +178,7 @@ vast-ai/
     ├── whoami-appuser.png
     ├── dockerhub-repository.png
     └── docker-compose-ps.png
+
 
 **Why This Structure Is Professional**
 - *Separation of Concerns:* `app.py` = roads, `vast_brain.py` = brain, `templates/` = HTML, `static/` = CSS/JS. In real companies, one file doing everything is called "spaghetti code" and is rejected in code review.

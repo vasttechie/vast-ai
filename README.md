@@ -178,7 +178,7 @@ vast-ai/
     ├── whoami-appuser.png
     ├── dockerhub-repository.png
     └── docker-compose-ps.png
-
+```
 **Why This Structure Is Professional**
 - *Separation of Concerns:* `app.py` = roads, `vast_brain.py` = brain, `templates/` = HTML, `static/` = CSS/JS. In real companies, one file doing everything is called "spaghetti code" and is rejected in code review.
 - *No Mixed Phases:* Phase 1 = App code, Phase 2 = Git, Phase 3 = Docker. We keep them separate so you can debug one phase without breaking another.

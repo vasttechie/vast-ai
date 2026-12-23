@@ -122,55 +122,55 @@ You see the full lesson.
 ### 5. PROJECT STRUCTURE - WHERE EVERY FILE LIVES AND WHY?
 
 vast-ai/
-├── app.py                  ## Flask routes - The Roads. DO NOT put brain logic here.
-│                           ## Handles: / (chat), /labs, /playground/<track>, /api/chat,
-│                           ## /api/terminal (REAL terminal, allow-list only),
-│                           ## /api/progress, /api/certificate, /health
-├── vast_brain.py           ## AI Brain - The Thinking. All 13 tracks + MASTER logic.
-│                           ## 5 steps per track, step-by-step Socratic teaching,
-│                           ## state (topic/step/depth), generative fallback for any question.
-│                           ## Try_llm_answer() - if OPENAI_API_KEY exists, uses real LLM,
-│                           ## if empty, falls back to local brain. Never crashes, never charges.
-├── progress.py             ## Progress + Streak Engine. The Memory.
-│                           ## load(), save(), mark_step(track, step), mark_lab(track)
-│                           ## Saves to progress.json. Tracks: steps completed, labs done,
-│                           ## streak days, last_date. Used by Resume Banner + Certificate.
-├── progress.json           ## Auto-generated. DO NOT edit by hand.
-│                           ## Example: {"tracks": {"docker": {"step": 3, "labs": 2, "completed": false}},
-│                           ## "streak": 3, "last_date": "2026-12-23", "total_labs": 5}
-│                           ## This file is what makes "Welcome back, Resume Docker Step 4" work.
-│                           ## Add to .gitignore if you don't want your personal progress on GitHub.
-├── requirements.txt        ## Python packages - Flask 3.0.3, Werkzeug 3.0.3, Gunicorn 21.2.0.
-├── Dockerfile              ## Recipe to build Docker Image. Includes non-root user + healthcheck.
-├── compose.yaml            ## Manager: Builds, runs, sets env vars, ports, volumes, network in one command.
-├── .dockerignore           ## Bouncer for Docker: Don't copy .env, .git, screenshots into image.
-├── .gitignore              ## Bouncer for GitHub: Don't push .env, logs, Python junk to GitHub.
-├── .env                    ## REAL secrets - NEVER push. On your PC only.
-│                           ## Contains: SECRET_KEY, PORT=7500, MODEL_NAME=VAST-Mentor-1.0,
-│                           ## OPENAI_API_KEY= (empty = FREE local brain, filled = real LLM)
-├── .env.example            ## FAKE template - YES push. Shows others what keys they need.
-├── README.md               ## This file - Sells you, teaches, proves.
+├── app.py                  # Flask routes - The Roads. DO NOT put brain logic here.
+│                           # Handles: / (chat), /labs, /playground/<track>, /api/chat,
+│                           # /api/terminal (REAL terminal, allow-list only),
+│                           # /api/progress, /api/certificate, /health
+├── vast_brain.py           # AI Brain - The Thinking. All 13 tracks + MASTER logic.
+│                           # 5 steps per track, step-by-step Socratic teaching,
+│                           # state (topic/step/depth), generative fallback for any question.
+│                           # Try_llm_answer() - if OPENAI_API_KEY exists, uses real LLM,
+│                           # if empty, falls back to local brain. Never crashes, never charges.
+├── progress.py             # Progress + Streak Engine. The Memory.
+│                           # load(), save(), mark_step(track, step), mark_lab(track)
+│                           # Saves to progress.json. Tracks: steps completed, labs done,
+│                           # streak days, last_date. Used by Resume Banner + Certificate.
+├── progress.json           # Auto-generated. DO NOT edit by hand.
+│                           # Example: {"tracks": {"docker": {"step": 3, "labs": 2, "completed": false}},
+│                           # "streak": 3, "last_date": "2026-12-23", "total_labs": 5}
+│                           # This file is what makes "Welcome back, Resume Docker Step 4" work.
+│                           # Add to .gitignore if you don't want your personal progress on GitHub.
+├── requirements.txt        # Python packages - Flask 3.0.3, Werkzeug 3.0.3, Gunicorn 21.2.0.
+├── Dockerfile              # Recipe to build Docker Image. Includes non-root user + healthcheck.
+├── compose.yaml            # Manager: Builds, runs, sets env vars, ports, volumes, network in one command.
+├── .dockerignore           # Bouncer for Docker: Don't copy .env, .git, screenshots into image.
+├── .gitignore              # Bouncer for GitHub: Don't push .env, logs, Python junk to GitHub.
+├── .env                    # REAL secrets - NEVER push. On your PC only.
+│                           # Contains: SECRET_KEY, PORT=7500, MODEL_NAME=VAST-Mentor-1.0,
+│                           # OPENAI_API_KEY= (empty = FREE local brain, filled = real LLM)
+├── .env.example            # FAKE template - YES push. Shows others what keys they need.
+├── README.md               # This file - Sells you, teaches, proves.
 ├── templates/
-│   ├── base.html           ## Master layout - <head>, <body> wrapper. Other pages extend it.
-│   ├── index.html          ## ChatGPT-style UI - Sidebar + Chat + Input.
-│   │                       ## Resume Banner + Streak. Dark Mode toggle + Quick Actions.
-│   ├── labs.html           ## Labs Library - Cards for all 13 labs.
-│   │                       ## Designed Back-to-Chat button (gradient pill, not plain text link).
-│   └── playground.html     ## Terminal Playground. The Lab.
-│                           ## Left: Steps + Hints + Suggestions for CURRENT track.
-│                           ## Right: REAL terminal via /api/terminal (not simulated).
-│                           ## Buttons: Show Hint, Check My Work, Ask VAST AI, Get Certificate.
-│                           ## Quick buttons are generated from TRACK.labs, so Linux shows Linux
-│                           ## commands, Docker shows Docker commands. No hardcoded Docker buttons.
+│   ├── base.html           # Master layout - <head>, <body> wrapper. Other pages extend it.
+│   ├── index.html          # ChatGPT-style UI - Sidebar + Chat + Input.
+│   │                       # Resume Banner + Streak. Dark Mode toggle + Quick Actions.
+│   ├── labs.html           # Labs Library - Cards for all 13 labs.
+│   │                       # Designed Back-to-Chat button (gradient pill, not plain text link).
+│   └── playground.html     # Terminal Playground. The Lab.
+│                           # Left: Steps + Hints + Suggestions for CURRENT track.
+│                           # Right: REAL terminal via /api/terminal (not simulated).
+│                           # Buttons: Show Hint, Check My Work, Ask VAST AI, Get Certificate.
+│                           # Quick buttons are generated from TRACK.labs, so Linux shows Linux
+│                           # commands, Docker shows Docker commands. No hardcoded Docker buttons.
 ├── static/
-│   ├── style.css           ## All styling - Responsive: phone, tablet, laptop.
-│   │                       ## Dark Mode (.dark), Suggestion chips (.sugg-row, .sugg-btn),
-│                           ## Copy button, Progress pill fix for dark mode.
-│   └── chat.js             ## All frontend logic - Send message, format markdown, sidebar toggle.
-│                           ## Streaming word-by-word (addMessageStreaming), Copy button
-│                           ## on code blocks, Suggestion chips (addSuggestions), Progress pill update.
+│   ├── style.css           # All styling - Responsive: phone, tablet, laptop.
+│   │                       # Dark Mode (.dark), Suggestion chips (.sugg-row, .sugg-btn),
+│                           # Copy button, Progress pill fix for dark mode.
+│   └── chat.js             # All frontend logic - Send message, format markdown, sidebar toggle.
+│                           # Streaming word-by-word (addMessageStreaming), Copy button
+│                           # on code blocks, Suggestion chips (addSuggestions), Progress pill update.
 ├── vast_logs/
-│   └── .gitkeep            ## Empty file to force Git to keep this folder. Logs go here via Volume.
+│   └── .gitkeep            # Empty file to force Git to keep this folder. Logs go here via Volume.
 └── screenshots/
     ├── app-homepage.png
     ├── docker-images.png
@@ -261,31 +261,44 @@ You only need Docker. You do not need to install Python on your computer, becaus
 
 *1. Download the code:*
 git clone https://github.com/vasttechie/vast-ai.git
-cd vast-ai
+
+>cd vast-ai
 
 *2. Create your secrets file:*
-cp .env.example .env
+
+>cp .env.example .env
+
 Open `.env` and change `SECRET_KEY` to a long random secret. Leave `OPENAI_API_KEY` empty if you do not have one — the app will still work with its own brain, for free.
 
 *3. Build and run:*
-docker compose up --build -d
+
+>docker compose up --build -d
 
 *4. Check that it works:*
-docker ps
+
+>docker ps
+
 You should see vast-ai-container with (healthy)
 curl http://localhost:7500/health
 You should see {"status":"healthy","app":"VAST-AI","port":"7500","tracks":13}
 
 *5. Open it in your browser:*
-http://localhost:7500
+
+>http://localhost:7500
+
 Type `Teach me Docker` and click `Continue` to see it teach step by step. Go to Labs, open the Linux Playground, and type `pwd` to see the real terminal work.
 
 **To stop it:**
 >docker compose down
+
 If you do not want to use Docker, you can run it with Python directly, but you need a virtual environment:
+
 >python3 -m venv .venv
+
 >source .venv/bin/activate
+
 >pip install -r requirements.txt
+
 >python3 app.py
 
 Files In The Project
@@ -335,11 +348,10 @@ The first version dumped everything at once and had no suggestions. I fixed it b
 ## 14. QUICK START - RUN IT IN 3 MINUTES (LOCAL, NO CLOUD NEEDED)
 > **You do NOT need AWS, Azure, or any cloud to run this. Everything runs on your own PC.**
 1. Clone or download this repo
->git clone https://github.com/YOUR_GITHUB_USERNAME/vast-ai.git
+>git clone https://github.com/vastetchie/vast-ai.git
 >cd vast-ai
 2. Create .env from example
 >cp .env.example .env
-Windows: copy .env.example .env
 3. Build and run with Docker Compose
 >docker compose up --build -d
 4. Open browser
@@ -381,6 +393,6 @@ Same keys, but values are `change-me-to...`. This file IS pushed to GitHub. It t
 ---
 ## 16. ABOUT ME
 *Abdulazeez Abdulwāsi Olawale (VAST)* — DevOps Engineer in training, building by doing.
->GitHub: https://github.com/vasttechie
->Docker Hub: https://hub.docker.com/r/vasttechie/vast-ai
+>GitHub: https://github.com/vasttechie and Docker Hub: https://hub.docker.com/r/vasttechie/vast-ai
+
 If this project helped you learn DevOps, please give it a star on GitHub.

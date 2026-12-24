@@ -1,7 +1,11 @@
-## VAST AI 🤖 — ChatGPT-Style DevOps Mentor
-> **Built by Abdulazeez Abdulwasiu Olawale | A DevOps Engineer in Training.** 
-> **VAST_AI is A ChatGPT / Claude-style AI chatbot that teaches DevOps prequisite using MASTER INSTRUCTIONS: ELI15, WATCH → DO → VERIFY, Step-by-Step.**
-> **It's 100% Responsive | Flask 3.0.3 + Gunicorn | Docker Non-Root User | Healthcheck | Port 7500 | GitHub + Docker Hub Ready**
+# VAST AI 🤖 — ChatGPT-Style DevOps Mentor
+
+
+> *Built by Abdulazeez Abdulwasiu Olawale | A DevOps Engineer in Training.*
+
+> VAST-AI is a ChatGPT/Claude-style AI chatbot that teaches DevOps prequisite using MASTER INSTRUCTIONS METHOD: **ELI15, WATCH → DO → VERIFY, Step-by-Step.**
+
+> *It's 100% Responsive | Flask 3.0.3 + Gunicorn | Docker Non-Root User | Healthcheck | Port 7500 | GitHub + Docker Hub Ready*
 ---
 ### 📖 TABLE OF CONTENTS
 
@@ -22,27 +26,34 @@
 15. [Environment Variables - .env Explained Word By Word](#15-environment-variables---env-explained-word-by-word) 
 16. [About Me](#16-about-me)
 ---
-### 1. WHAT I BUILT
+## 1. WHAT I BUILT
 
-I built VAST AI, a website that teaches DevOps the way a real mentor teaches.
+I built VAST AI, a website that teaches DevOps prerequisite the way a real mentor teaches.
+
 When you open it, you see a chat like ChatGPT. You can type "Teach me Docker" and it will teach you Docker step by step. You can type "Continue" and it will go to the next step. You can ask it to go deeper, give you an example, quiz you, or give you a lab to practice.
+
 It also has a Labs page. Each lab has a Playground with a real terminal where you can type commands like `docker ps`, `pwd`, `ls -la`, and `cat .env.example` and see real answers. It remembers what you have learned, shows you your progress, and gives you a certificate when you finish a track.
+
 I built it with Python and Flask for the website, Gunicorn to run it in production, Docker to package it, and GitHub Actions to automatically test and publish it.
 You can run it here: `http://localhost:7500`
+
 The Problem I Was Trying To Solve is basically to create an AI chatbot that helps me to learn prerequisite of DevOps. When I started learning DevOps, I had three problems, which are:
+
 **1. Tutorials only made me watch, not practice.**
 I would watch 10 hours of videos about Docker and Linux, but when I opened my own terminal I did not know what to type. I could not debug anything by myself.
+
 **2. Chatbots gave me everything at once and then the conversation died.**
 If I asked a normal chatbot "Teach me Docker", it would dump a very long answer in one block. I would read it, get tired, and not know what to ask next. It did not teach me step by step.
+
 **3. I had no proof that I learned anything.**
 If I told someone "I learned Docker", I had nothing to show them. No progress, no lab, no certificate, nothing for my CV.
 I built VAST AI to fix all three.
 
 ---
-### 2. WHAT IS VAST AI? - ELI15 INTRODUCTION
-#### IN ONE SENTNCE
-*VAST AI is a ChatGPT-style website that teaches you DevOps Engineering, built by me, running inside Docker on my own laptop on Port 7500.*
-#### IN SIMPLE WORDS - ELI15
+## 2. WHAT IS VAST AI? - ELI15 INTRODUCTION
+### IN ONE SENTNCE
+*VAST AI is a ChatGPT-style website that teaches you DevOps Engineering prequisite, built by me, running inside Docker on my own laptop on Port 7500.*
+### IN SIMPLE WORDS - ELI15
 Imagine you go to ChatGPT and ask: "Teach me Docker."
 ChatGPT answers with text. VAST AI does the same thing, but with 3 special powers:
 1. **It is a DevOps Mentor, not a generic chatbot.** It does not give vague answers. It always answers like a senior mentor using my MASTER INSTRUCTIONS:
@@ -56,14 +67,14 @@ ChatGPT answers with text. VAST AI does the same thing, but with 3 special power
 2. **It has 13 DevOps Courses built inside.** You don't need to search Google for 13 different websites. Click "Docker" in the sidebar, it teaches Docker. Click "Kubernetes", it teaches Kubernetes. Click "Terraform", it teaches Terraform. All in one place.
 3. **It is a real DevOps project itself.** It is not just a website about DevOps. It IS DevOps. It is Dockerised, runs as a non-root user for security, has a healthcheck, uses environment variables, persists logs with volumes, and is deployed with Docker Compose. When a recruiter asks "Show me your DevOps work", you show them VAST AI and say "This website you are using IS my DevOps work."
 ---
-#### WHO IS THIS FOR?
+### WHO IS THIS FOR?
 - **Beginners** who want to learn DevOps from zero to job-ready without getting confused.
 - **Students** who need a portfolio project for CV, GitHub, and Docker Hub.
 - **Junior DevOps Engineers** who want to practice Linux, Docker, Git, AWS, Kubernetes, Terraform, Ansible, Python, CI/CD with hands-on labs.
 - **Recruiters / Teachers** who want to see proof that I can build, containerise, secure, and ship a real application.
 ---
-### 3. FEATURES - WHAT IT CAN DO
-#### CHAT FEATURES (Like ChatGPT / Claude)
+## 3. FEATURES - WHAT IT CAN DO
+### CHAT FEATURES (Like ChatGPT/Claude)
 - **ChatGPT-Style UI:** Left sidebar with 13 tracks, main chat window, input box at bottom, just like ChatGPT and Claude.
 - **Typing Effect + Markdown Rendering:** AI replies render with headings, bold text, code blocks, bullet points, and checklists. Code blocks have dark background like ChatGPT.
 - **New Chat Button:** Clears history and starts fresh, like ChatGPT's "New Chat".
@@ -76,6 +87,7 @@ ChatGPT answers with text. VAST AI does the same thing, but with 3 special power
 - **Practice Labs Library:** `/labs` page shows all 13 labs in card layout. Each lab has exact commands and expected output.
 - **Interview Prep:** Every track ends with a real interview question and answer.
 - **WATCH → DO → VERIFY:** Every lesson follows this method. WATCH = understand, DO = type commands, VERIFY = check output matches expected.
+---
 ### DevOps FEATURES
 - **Flask 3.0.3 + Gunicorn:** Production-grade Python web server, not Flask's weak test server.
 - **Dockerfile with Non-Root User:** Container runs as `appuser`, NOT `root`. This is a security best practice that 80% of juniors miss.
@@ -87,41 +99,52 @@ ChatGPT answers with text. VAST AI does the same thing, but with 3 special power
 - **100% Responsive:** Works on phone (sidebar collapses to hamburger menu), tablet (2 columns), laptop (full layout). Tested at 360px, 768px, 1200px widths.
 - **No Error 500:** Every route has try/except + custom 404/500 handlers that show home page instead of white crash screen.
 ---
-### 4. HOW IT WORKS - ARCHITECTURE EXPLAINED LIKE YOU'RE 15
-#### THE JOURNEY OF ONE CHAT MESSAGE
-```text
+## 4. HOW IT WORKS - ARCHITECTURE EXPLAINED LIKE YOU'RE 15
+### THE JOURNEY OF ONE CHAT MESSAGE
 When you type "Teach me Docker" and press Send, this happens in 6 steps. 
-STEP 1: BROWSER (Your Phone/Laptop)
+
+**STEP 1: BROWSER (Your Phone/Laptop)**
+
 You type "Teach me Docker" in the input box and press Send.
 JS in static/chat.js takes your text and sends it as JSON:
-POST /api/chat  { "message": "Teach me Docker" }
-STEP 2: NETWORK (Port 7500)
+>POST /api/chat  { "message": "Teach me Docker" }
+
+**STEP 2: NETWORK (Port 7500)**
+
 Your browser sends the request to localhost:7500.
 Docker sees Port 7500 on your PC and forwards it to Port 7500 inside the container.
-Format: "7500:7500" in compose.yaml = HOST:CONTAINER.
-STEP 3: GUNICORN (The Waiter)
+>Format: "7500:7500" in compose.yaml = HOST:CONTAINER.
+
+**STEP 3: GUNICORN (The Waiter)**
+
 Gunicorn is listening on 0.0.0.0:7500 inside the container.
-0.0.0.0 means "Listen to anyone, not just localhost inside container."
+>0.0.0.0 means "Listen to anyone, not just localhost inside container."
 It has 2 workers (2 waiters). It picks one free worker to handle your request.
-STEP 4: FLASK app.py (The Roads)
+
+**STEP 4: FLASK app.py (The Roads)**
+
 Flask sees POST /api/chat and runs function api_chat() in app.py.
 app.py does:
 - Gets your message from JSON.
 - Saves it to session history (max 10 messages).
 - Calls the brain: get_ai_response("Teach me Docker")
-STEP 5: BRAIN vast_brain.py (The Thinking)
+
+**STEP 5: BRAIN vast_brain.py (The Thinking)**
+
 vast_brain.py looks at your message:
 - Does it contain "docker"? Yes → Find TRACKS["docker"]
 - It builds a full MASTER INSTRUCTIONS answer:
   Introduction → Key Concepts → Commands → Lab → Why → Mistakes → Summary + Checklist
 - It returns that text as a string.
-STEP 6: BACK TO BROWSER
+
+**STEP 6: BACK TO BROWSER**
+
 Flask returns JSON: { "reply": "## 🐳 Docker for DevOps...", "model": "VAST-Mentor-1.0" }
 JS in chat.js receives it, formats markdown, and shows it in the chat bubble with typing effect.
 You see the full lesson.
-```
+
 ---
-### 5. PROJECT STRUCTURE - WHERE EVERY FILE LIVES AND WHY
+## 5. PROJECT STRUCTURE - WHERE EVERY FILE LIVES AND WHY
 ```text
 vast-ai/
 ├── app.py                  # Flask routes - The Roads. DO NOT put brain logic here.
@@ -186,7 +209,7 @@ vast-ai/
 - *No Mixed Phases:* Phase 1 = App code, Phase 2 = Git, Phase 3 = Docker. We keep them separate so you can debug one phase without breaking another.
 - *.gitkeep Trick:* Git ignores empty folders. `.gitkeep` is an empty file that forces Git to keep `vast_logs/`. Seniors use this.
 ---
-### 6. THE 13 DEVOPS TRACKS + PRACTICE LABS
+## 6. THE 13 DEVOPS TRACKS + PRACTICE LABS
 This is the heart of VAST AI. Each track is a mini-course.
 | # | Track | Emoji | Level | Time | What You Learn | Lab You Will Do |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -209,7 +232,7 @@ This is the heart of VAST AI. Each track is a mini-course.
 - Or click any track in the left sidebar.
 - Or visit `/labs` page to see all labs in cards.
 ---
-### 7. TECH STACK - TOOLS AND WHY I CHOSE EACH ONE
+## 7. TECH STACK - TOOLS AND WHY I CHOSE EACH ONE
 | Tool | Version | Why I Chose It | What Happens If I Chose Wrong |
 | --- | --- | --- | --- |
 | Python | 3.12 | Modern, stable, huge DevOps libraries. | Python 2 is dead, no Flask 3 support. |
@@ -221,7 +244,7 @@ This is the heart of VAST AI. Each track is a mini-course.
 | HTML / CSS / JS | - | No framework needed for this size. Pure HTML/CSS/JS is faster and easier to debug. | Using React for a small chatbot = unnecessary complexity. |
 | Three.js / External AI API | NOT used | We use local brain so app works offline, free, no API key expiry. | Using OpenAI API would require paid key and would fail if key expires during demo. |
 ---
-### 8. WHAT VAST AI DOES
+## 8. WHAT VAST AI DOES
 *1. It teaches step by step, like a real mentor.*
 It does not dump everything at once. For each topic, it has 5 steps. It teaches Step 1, then asks "Do you understand?". If you say "Continue", it teaches Step 2. If you say "Go deeper", it explains the same step again in more detail with more examples. If you say "Quiz me", it asks you a question and marks your answer gently.
 > It covers 13 topics: Networking, Linux, Bash, Git and GitHub, Agile, Python, Docker, AWS, Azure, Kubernetes, Terraform, Ansible, and CI/CD with Jenkins and GitHub Actions. That is the full road from beginner to job-ready in about 15 weeks.
@@ -246,19 +269,29 @@ It does not run as root inside Docker. It runs as a normal user called `appuser`
 ## 9. HOW I BUILT IT
 
 I built it in stages, one stage at a time, testing each stage before moving to the next.
-*Stage 1: The basic website.*
+
+**Stage 1: The basic website.**
+
 I created a Flask app with two pages: the chat page and the labs page. The chat used a simple brain that could answer questions about the 13 tracks. I put it in Docker so it would run the same on any computer. I made sure it ran as `appuser`, not root, and that `docker ps` showed `(healthy)`.
-*Stage 2: The conversational mentor.*
+
+**Stage 2: The conversational mentor.**
+
 I changed the brain so it does not dump everything at once. Now it stores your topic, step, and depth in the session. If you say "Continue", it goes to the next step. If you say "Go deeper", it explains the same step in more detail. I also added suggestion buttons after every answer, so you always know what to do next.
-*Stage 3: The real terminal.*
+
+**Stage 3: The real terminal.**
+
 At first the Playground was fake — it just showed pretend outputs I wrote in JavaScript. I fixed that. Now when you type a command in the Playground, the browser sends it to Flask, Flask checks if it is safe, runs the real command, and sends back the real output. Only safe read-only commands are allowed, like `pwd`, `ls -la`, `docker ps`, `whoami`, and `cat .env.example`. Dangerous commands like `rm -rf /` are blocked.
-*Stage 4: Progress, streak, and certificates.*
+
+**Stage 4: Progress, streak, and certificates.**
+
 I added a small file called `progress.py` that saves your progress to `progress.json`. Every time you finish a step or a lab, it updates the file. The homepage reads that file and shows you a Resume banner. When you finish a track, you can download a certificate.
-*Stage 5: Polish.*
+
+**Stage 5: Polish.**
+
 I added streaming replies, a copy button for code, dark mode, and a designed Back to Chat button. I also fixed bugs, like the model name `VAST-Mentor-1.0` not showing in dark mode, and the Playground showing Docker hints while you were in the Linux lab.
 
 ---
-### 10. HOW TO RUN IT
+## 10. HOW TO RUN IT
 You only need Docker. You do not need to install Python on your computer, because Docker already has Python inside.
 
 *1. Download the code:*
@@ -318,16 +351,20 @@ Files In The Project
 - `.env` — Your real secrets. Never push this to GitHub.
 - `.env.example` — A fake example of `.env`, so others know what keys they need.
 ---
-### 11. PROBLEMS I FACED AND HOW I FIXED THEM
+## 11. PROBLEMS I FACED AND HOW I FIXED THEM
 
 **Problem 1: `ModuleNotFoundError: No module named 'flask'`**
 When I ran `python3 app.py` on my PC, it said Flask was missing. I learned that my PC Python and Docker Python are two different kitchens. Docker had Flask installed, my PC did not. I fixed it by using Docker for the demo, and using a virtual environment when I wanted to run it without Docker.
+
 **Problem 2: `SyntaxError: unterminated triple-quoted string`**
 My first `vast_brain.py` used `"""` for long texts, and the text inside also had `"""`, so Python got confused and thought the string never ended. I fixed it by deleting the file and rewriting it with only `"..."` strings and `"\n".join()`, so there is no `"""` in the file at all. Now that error cannot happen again.
+
 **Problem 3: Playground showed fake answers and wrong hints.**
 At first the Playground just invented outputs in JavaScript. If I typed `cat .env.example` in the Linux lab, it said "Try docker ps" which was wrong. I fixed it by making the terminal real — it now calls Flask, Flask runs the real command, and the hints and quick buttons are generated from the current lab, not hardcoded for Docker.
+
 **Problem 4: Model name disappeared in dark mode.**
 In dark mode, the badge `VAST-Mentor-1.0` became invisible because its color was the same as the background. I fixed the CSS so in dark mode the badge is gold text on a dark background, so it is always visible.
+
 **Problem 5: Conversation died after one answer.**
 The first version dumped everything at once and had no suggestions. I fixed it by adding state — the app now remembers your topic and step — and by adding suggestion chips after every answer, so you always know what to ask next.
 
@@ -350,18 +387,24 @@ The first version dumped everything at once and had no suggestions. I fixed it b
 ## 14. QUICK START - RUN IT IN 3 MINUTES (LOCAL, NO CLOUD NEEDED)
 > **You do NOT need AWS, Azure, or any cloud to run this. Everything runs on your own PC.**
 1. Clone or download this repo
->git clone https://github.com/vastetchie/vast-ai.git
->cd vast-ai
+```bash
+git clone https://github.com/vastetchie/vast-ai.git
+cd vast-ai
+```
 2. Create .env from example
->cp .env.example .env
+```bash
+cp .env.example .env
+```
 3. Build and run with Docker Compose
->docker compose up --build -d
+```bash
+docker compose up --build -d
+```
 4. Open browser
 >http://localhost:7500
 5. Test chat
->Type: Teach me Docker.
+>Type: Teach me Docker. 
 ---
-### 15. ENVIRONMENT VARIABLES - .env EXPLAINED WORD BY WORD
+## 15. ENVIRONMENT VARIABLES - .env EXPLAINED WORD BY WORD
 File: `.env` (Real, Private)
 
 PORT=7500
@@ -394,7 +437,7 @@ Same keys, but values are `change-me-to...`. This file IS pushed to GitHub. It t
 - `.env.example` = Fake, public, on GitHub, for others.
 ---
 ## 16. ABOUT ME
-*Abdulazeez Abdulwāsi Olawale (VAST)* — DevOps Engineer in training, building by doing.
+*Abdulazeez Abdulwasiu Olawale* — A DevOps Engineer in training, building by doing.
 >GitHub: https://github.com/vasttechie and Docker Hub: https://hub.docker.com/r/vasttechie/vast-ai
 
 If this project helped you learn DevOps, please give it a star on GitHub.

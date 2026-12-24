@@ -438,32 +438,102 @@ Same keys, but values are `change-me-to...`. This file IS pushed to GitHub. It t
 - `.env.example` = Fake, public, on GitHub, for others.
 ---
 ## 16. SCREENSHOTS
-### Homepage
-![alt text](dark-mode-chat.png.png)
-![alt text](light-mode-chat.png.png) 
-![alt text](light-mode.png.png) 
-![alt text](dark-mode.png.png)
 
-### Playground Terminal and Labs
-![alt text](playground-labs.png.png) 
-![alt text](playground-terminal2.png.png) 
-![alt text](playground-terminal1.png.png)
+[Open screenshots folder](screenshots/)
 
-### Docker Compose and Images
-![alt text](docker-images.png.png) 
-![alt text](docker-compose-up.png.png)
+---
+## **Homepage**
+<br>
 
-### Volume and Network
-![alt text](network.png.png) 
-![alt text](volume.png.png)
+![Dark-chat-mode](screenshots/dark-mode-chat.png)
 
-### Docker Health, Tesdting and Debugging
-![alt text](docker-ps.png.png) 
-![alt text](docker-logs.png.png) 
-![alt text](curl-localhost-7500.png.png)
+<br>
 
-### Non-Root User Proof
-![alt text](docker-nonroot.png.png)
+---
+<br>
+
+![Light-chat-mode](screenshots/light-mode-chat.png) 
+
+<br>
+
+---
+<br>
+
+![Homepage-light-mode](screenshots/light-mode.png) 
+
+<br>
+
+---
+<br>
+
+![Homepage-dark-mode](screenshots/dark-mode.png)
+---
+## **Playground Terminal and Labs**
+<br>
+
+![Playground-labs](screenshots/playground-labs.png) 
+
+<br>
+
+---
+<br>
+
+![Playground-terminal2](screenshots/playground-terminal2.png) 
+
+<br>
+
+---
+<br>
+
+![Playground-terminal1](screenshots/playground-terminal1.png)
+---
+## **Docker Compose and Images**
+<br>
+
+![Docker-Images](screenshots/docker-images.png) 
+
+<br>
+
+---
+<br>
+
+![Docker-Compose-Up](screenshots/docker-compose-up.png)
+
+## **Volume and Network**
+<br>
+
+![Docker-Network](screenshots/network.png) 
+
+<br>
+
+---
+<br>
+
+![Docker-Volume](screenshots/volume.png)
+---
+## **Docker Health, Testing and Debugging**
+<br>
+
+![Docker-ps](screenshots/docker-ps.png) 
+
+<br>
+
+---
+<br>
+
+![Docker-Logs](screenshots/docker-logs.png) 
+
+<br>
+
+---
+<br>
+
+![Localhost-7500](screenshots/curl-localhost-7500.png)
+---
+## **Non-Root User Proof**
+<br>
+
+![Non-Root---User](screenshots/docker-nonroot.png)
 
 ## 17. ABOUT ME
 *Abdulazeez Abdulwasiu Olawale* — A DevOps Engineer in training, building by doing.

@@ -439,10 +439,10 @@ Same keys, but values are `change-me-to...`. This file IS pushed to GitHub. It t
 ---
 ## 16. SCREENSHOTS
 ### Homepage
-![alt text](light-mode.png.png)
-![alt text](dark-mode.png.png)
-![alt text](light-mode-chat.png.png)
 ![alt text](dark-mode-chat.png.png)
+![alt text](light-mode-chat.png.png) 
+![alt text](light-mode.png.png) 
+![alt text](dark-mode.png.png)
 
 ### Playground Terminal and Labs
 ![alt text](playground-labs.png.png) 
@@ -450,20 +450,20 @@ Same keys, but values are `change-me-to...`. This file IS pushed to GitHub. It t
 ![alt text](playground-terminal1.png.png)
 
 ### Docker Compose and Images
+![alt text](docker-images.png.png) 
 ![alt text](docker-compose-up.png.png)
-![alt text](docker-images.png.png)
 
 ### Volume and Network
-![alt text](volume.png.png) 
-![alt text](network.png.png)
+![alt text](network.png.png) 
+![alt text](volume.png.png)
 
 ### Docker Health, Tesdting and Debugging
-![alt text](docker-ps.png.png)
-![alt text](docker-logs.png.png)
+![alt text](docker-ps.png.png) 
+![alt text](docker-logs.png.png) 
 ![alt text](curl-localhost-7500.png.png)
 
 ### Non-Root User Proof
-![alt text](docker-nonroot.png.png) 
+![alt text](docker-nonroot.png.png)
 
 ## 17. ABOUT ME
 *Abdulazeez Abdulwasiu Olawale* — A DevOps Engineer in training, building by doing.

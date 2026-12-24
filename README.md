@@ -24,7 +24,8 @@
 13. [Future Improvements - What I Would Add Next](#13-future-improvements---what-i-would-add-next)
 14. [Quick Start - Run It In 3 Minutes (Local, No Cloud Needed)](#14-quick-start---run-it-in-3-minutes-(local-no-cloud-needed))
 15. [Environment Variables - .env Explained Word By Word](#15-environment-variables---env-explained-word-by-word) 
-16. [About Me](#16-about-me)
+16. [Screenshots](#16-screenshots)
+17. [About Me](#17-about-me)
 ---
 ## 1. WHAT I BUILT
 
@@ -436,7 +437,35 @@ Same keys, but values are `change-me-to...`. This file IS pushed to GitHub. It t
 - `.env` = Real, private, on your PC only, ignored by Git.
 - `.env.example` = Fake, public, on GitHub, for others.
 ---
-## 16. ABOUT ME
+## 16. SCREENSHOTS
+### Homepage
+![alt text](light-mode.png.png)
+![alt text](dark-mode.png.png)
+![alt text](light-mode-chat.png.png)
+![alt text](dark-mode-chat.png.png)
+
+### Playground Terminal and Labs
+![alt text](playground-labs.png.png) 
+![alt text](playground-terminal2.png.png) 
+![alt text](playground-terminal1.png.png)
+
+### Docker Compose and Images
+![alt text](docker-compose-up.png.png)
+![alt text](docker-images.png.png)
+
+### Volume and Network
+![alt text](volume.png.png) 
+![alt text](network.png.png)
+
+### Docker Health, Tesdting and Debugging
+![alt text](docker-ps.png.png)
+![alt text](docker-logs.png.png)
+![alt text](curl-localhost-7500.png.png)
+
+### Non-Root User Proof
+![alt text](docker-nonroot.png.png) 
+
+## 17. ABOUT ME
 *Abdulazeez Abdulwasiu Olawale* — A DevOps Engineer in training, building by doing.
 >GitHub: https://github.com/vasttechie and Docker Hub: https://hub.docker.com/r/vasttechie/vast-ai
 

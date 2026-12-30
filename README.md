@@ -537,6 +537,6 @@ Same keys, but values are `change-me-to...`. This file IS pushed to GitHub. It t
 
 ## 17. ABOUT ME
 *Abdulazeez Abdulwasiu Olawale* — A DevOps Engineer in training, building by doing.
->GitHub: https://github.com/vasttechie and Docker Hub: https://hub.docker.com/r/vasttechie/vast-ai
+>GitHub: https://github.com/vasttechie and Docker Hub: https://hub.docker.com/r/vasttechie/vast-ai-mentor
 
 If this project helped you learn DevOps, please give it a star on GitHub.
